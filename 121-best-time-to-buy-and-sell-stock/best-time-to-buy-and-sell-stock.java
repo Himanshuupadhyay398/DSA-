@@ -1,17 +1,14 @@
 class Solution {
     public int maxProfit(int[] prices) {
         int n=prices.length;
-        int i=0;
-        int j=1;
-        int maxdif=0;
-        while(j<n){
-            if(prices[i]<prices[j]){
-                maxdif=Math.max(maxdif,prices[j]-prices[i]);
-            }else{
-                i=j;
+        int max=0;
+        int buy=10001;
+        for(int i=0;i<n;i++){
+            buy=Math.min(buy,prices[i]);
+            if(prices[i]>buy){
+                max=Math.max(max,prices[i]-buy);
             }
-            j++;
         }
-    return maxdif;
+    return max;
     }
 }
