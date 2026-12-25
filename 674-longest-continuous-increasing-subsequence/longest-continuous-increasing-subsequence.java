@@ -10,8 +10,8 @@ class Solution {
                 max=Math.max(max,count);
                 count=1;
             }
-            max=Math.max(count,max); 
         }
+            max=Math.max(count,max); 
     return max;
     }
 }
