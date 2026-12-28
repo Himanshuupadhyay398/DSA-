@@ -16,7 +16,7 @@ class Solution {
             }
             max=Math.max(max,count0+count1);
         }
-        max=Math.max(max,count0+count1);
+        // max=Math.max(max,count0+count1);
     return max;
     }
 }
