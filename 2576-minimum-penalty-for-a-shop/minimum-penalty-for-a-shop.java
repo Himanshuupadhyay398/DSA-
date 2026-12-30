@@ -1,26 +1,33 @@
 class Solution {
-    public int bestClosingTime(String customers) {
-        int n=customers.length();
-        int min=Integer.MAX_VALUE,total=0;
+    public int bestClosingTime(String s) {
+        int n=s.length();
+        int county=0;
         for(int i=0;i<n;i++){
-            if(customers.charAt(i)=='Y'){
-                total++;
+            if(s.charAt(i)=='Y'){
+                county++;
             }
         }
-        int minPenalty = total;
-        int bestTime = 0;
+        int countn=0;
+        int penalty=county;
+        int total=0;
+        int hour=0;
         for(int i=0;i<n;i++){
-            if(customers.charAt(i)=='Y'){
-                total--;
-            }else{
-                total++;
+            char ch=s.charAt(i);
+            if(county+countn < penalty){
+                penalty=county+countn;
+                hour=i;
             }
-            if(total<minPenalty) {
-                minPenalty=total;
-                bestTime=i + 1;
-            }   
+            if(ch=='Y'){
+                county--;
+            }else if(ch=='N'){
+                countn++;
+            }
+
         }
-        
-    return bestTime;
+        if(county+countn < penalty){
+            penalty=county+countn;
+            hour=n;
+        }
+    return hour;
     }
 }
