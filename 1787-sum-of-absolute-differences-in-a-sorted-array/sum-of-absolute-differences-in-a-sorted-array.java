@@ -1,24 +1,25 @@
 class Solution {
     public int[] getSumAbsoluteDifferences(int[] nums) {
         int n = nums.length;
-        int remain = n - 1;
-        int prefix[] = new int[n];
-        prefix[0] = nums[0];
-        for (int i = 1; i < n; i++) {
-            prefix[i] = nums[i] + prefix[i - 1];
+        int total = 0, prefix = 0;
+        int[] ans = new int[n];
+
+        for (int x : nums) {
+            total += x;
         }
-        int fix[] = new int[n];
+
         for (int i = 0; i < n; i++) {
-            int nextsum = prefix[n - 1] - prefix[i];
 
-            int forward = nextsum - nums[i] * (n - i - 1);
+            int left = nums[i] * i - prefix;
 
-            int leftsum = (i == 0) ? 0 : prefix[i - 1];
+            prefix += nums[i];
 
-            int prev = nums[i] * i - leftsum;
+            int right = total - prefix
+                        - nums[i] * (n-i-1);
 
-            fix[i] = prev + forward;
+            ans[i] = left + right;
         }
-        return fix;
+
+        return ans;
     }
 }
