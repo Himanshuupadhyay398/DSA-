@@ -1,10 +1,10 @@
 class Solution {
     public int subarraySum(int[] nums, int k) {
         int n=nums.length;
-        int count=0;
-        HashMap<Integer,Integer> map=new HashMap<>();
-        map.put(0,1);
+        Map<Integer,Integer> map=new HashMap<>();
         int prefix=0;
+        int count=0;
+        map.put(0,1);
         for(int i=0;i<n;i++){
             prefix+=nums[i];
             if(map.containsKey(prefix-k)){
